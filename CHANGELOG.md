@@ -2,6 +2,7 @@
 
 ## [1.1.1](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.1.1) (2026-05-22)
 
+* **refactor:** Shorten `SEPARATOR` to `SEP`
 * **docs:** Correct the `@pwlite_color_session_bg` default color
 
 ## [1.1.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.0.1...v1.1.0) (2026-05-01)

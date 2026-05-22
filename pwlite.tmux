@@ -27,10 +27,10 @@ set_vars() {
     ICON_SESSION=$(get_opt "@pwlite_icon_session" " ")
 
     # --- Separator ---
-    SEPARATOR_SOLID_L=$(get_opt "@pwlite_separator_solid_l" "")
-    SEPARATOR_SOLID_R=$(get_opt "@pwlite_separator_solid_r" "")
-    SEPARATOR_THIN_L=$(get_opt "@pwlite_separator_thin_l" "")
-    SEPARATOR_THIN_R=$(get_opt "@pwlite_separator_thin_r" "")
+    SEP_SOLID_L=$(get_opt "@pwlite_separator_solid_l" "")
+    SEP_SOLID_R=$(get_opt "@pwlite_separator_solid_r" "")
+    SEP_THIN_L=$(get_opt "@pwlite_separator_thin_l" "")
+    SEP_THIN_R=$(get_opt "@pwlite_separator_thin_r" "")
 
     # --- Format ---
     TIME_FORMAT=$(get_opt "@pwlite_time_format" "%H:%M")
@@ -97,7 +97,7 @@ set_vars() {
 #    fg       : e.g. colour31 or #eeeeee
 #    bg       : e.g. colour31 or #555555
 #    deco     : e.g. "nobold,noitalics,nounderscore"
-separator() {
+sep() {
     local direction="${1:-L}"
     local type="${2:-thin}"
     local fg="$3"
@@ -107,9 +107,9 @@ separator() {
     local char
 
     if [[ "$type" == "solid" ]]; then
-        [[ "$direction" == "L" ]] && char="$SEPARATOR_SOLID_L" || char="$SEPARATOR_SOLID_R"
+        [[ "$direction" == "L" ]] && char="$SEP_SOLID_L" || char="$SEP_SOLID_R"
     else
-        [[ "$direction" == "L" ]] && char="$SEPARATOR_THIN_L" || char="$SEPARATOR_THIN_R"
+        [[ "$direction" == "L" ]] && char="$SEP_THIN_L" || char="$SEP_THIN_R"
     fi
 
     printf '#[fg=%s,bg=%s,%s]%s' "$fg" "$bg" "$deco" "$char"
@@ -117,10 +117,10 @@ separator() {
 
 set_status() {
     # Status
-    session_name="#[fg=$C_SESSION_NAME,bg=$C_SESSION_BG,bold] $ICON_SESSION#S $(separator R solid "$C_SESSION_BG" "$C_STATUS_BG")"
-    time="$(separator L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
-    date="$(separator L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
-    battery="$(separator L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
+    session_name="#[fg=$C_SESSION_NAME,bg=$C_SESSION_BG,bold] $ICON_SESSION#S $(sep R solid "$C_SESSION_BG" "$C_STATUS_BG")"
+    time="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
+    date="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
+    battery="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
     # hostname="$(separator L solid "$C_DARKER" "$C_DARK")#H"
     set_opt "status-bg" "$C_STATUS_BG"
     set_opt "status-fg" "$C_STATUS_FG"
@@ -131,10 +131,10 @@ set_status() {
 
 set_window() {
     # Window
-    window_status_num_normal="$(separator R solid "$C_DARKER" "$C_WIN_NORMAL_BG") #[fg=$C_WIN_NORMAL_NUM,bg=$C_WIN_NORMAL_BG,nobold]#I"
-    window_status_name_normal="#[fg=$C_WIN_NORMAL_NAME,bg=$C_WIN_NORMAL_BG]#W $(separator R solid "$C_WIN_NORMAL_BG" "$C_DARKER")"
-    window_status_num_current="$(separator R solid $C_DARKER $C_WIN_CURRENT_BG) #[fg=$C_WIN_CURRENT_NUM,bg=$C_WIN_CURRENT_BG,bold]#I"
-    window_status_name_current="#[fg=$C_WIN_CURRENT_NAME,bg=$C_WIN_CURRENT_BG,bold]#W $(separator R solid "$C_WIN_CURRENT_BG" "$C_DARKER")"
+    window_status_num_normal="$(sep R solid "$C_DARKER" "$C_WIN_NORMAL_BG") #[fg=$C_WIN_NORMAL_NUM,bg=$C_WIN_NORMAL_BG,nobold]#I"
+    window_status_name_normal="#[fg=$C_WIN_NORMAL_NAME,bg=$C_WIN_NORMAL_BG]#W $(sep R solid "$C_WIN_NORMAL_BG" "$C_DARKER")"
+    window_status_num_current="$(sep R solid $C_DARKER $C_WIN_CURRENT_BG) #[fg=$C_WIN_CURRENT_NUM,bg=$C_WIN_CURRENT_BG,bold]#I"
+    window_status_name_current="#[fg=$C_WIN_CURRENT_NAME,bg=$C_WIN_CURRENT_BG,bold]#W $(sep R solid "$C_WIN_CURRENT_BG" "$C_DARKER")"
     set_opt "window-status-format" "$window_status_num_normal $window_status_name_normal"
     set_opt "window-status-current-format" "$window_status_num_current $window_status_name_current"
     set_opt "window-status-separator" ""
