@@ -1,7 +1,8 @@
 # CHANGELOG
 
-## [1.1.1](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.1.1) (2026-05-22)
+## [1.2.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.2.0) (2026-05-22)
 
+* **docs:** Replace `title` to `name` in variable table in `TODO.md`
 * **feat:** Add color option `@pwlite_color_session_icon`
 * **chore!:** Restructure variable names
 * **refactor:** Shorten `SEPARATOR` to `SEP`
