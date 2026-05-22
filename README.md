@@ -114,7 +114,7 @@ Color options
 | Session          |                                       |                       |
 |                  | @pwlite_color_session_num             | @pwlite_color_accent  |
 |                  | @pwlite_color_session_name            | @pwlite_color_accent  |
-|                  | @pwlite_color_session_bg              | @pwlite_color_fg      |
+|                  | @pwlite_color_session_bg              | @pwlite_color_bg      |
 | Status           |                                       |                       |
 |                  | @pwlite_color_status_fg               | @pwlite_color_lighter |
 |                  | @pwlite_color_status_bg               | @pwlite_color_darker  |
