@@ -62,6 +62,7 @@ set_vars() {
 
     # Session
     C_SES_BG=$(get_opt "@pwlite_color_session_bg" "$C_DARK")
+    C_SES_ICON=$(get_opt "@pwlite_color_session_icon" "$C_ACCENT")
     C_SES_NUM=$(get_opt "@pwlite_color_session_num" "$C_ACCENT")
     C_SES_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
 
@@ -117,7 +118,7 @@ sep() {
 
 set_status() {
     # Status
-    session="#[fg=$C_SES_NAME,bg=$C_SES_BG,bold] $ICON_SESSION#S $(sep R solid "$C_SES_BG" "$C_STATUS_BG")"
+    session="#[fg=$C_SES_ICON,bg=$C_SES_BG,bold] $ICON_SESSION#[fg=$C_SES_NAME,bg=$C_SES_BG,bold]#S $(sep R solid "$C_SES_BG" "$C_STATUS_BG")"
     time="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
     date="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
     battery="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"

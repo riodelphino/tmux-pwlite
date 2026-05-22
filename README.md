@@ -112,6 +112,7 @@ Color options
 |                 | @pwlite_color_win_active_name         | @pwlite_color_lighter |
 |                 | @pwlite_color_win_active_bg           | @pwlite_color_primary |
 | Session         |                                       |                       |
+|                 | @pwlite_color_session_icon            | @pwlite_color_accent  |
 |                 | @pwlite_color_session_num             | @pwlite_color_accent  |
 |                 | @pwlite_color_session_name            | @pwlite_color_accent  |
 |                 | @pwlite_color_session_bg              | @pwlite_color_bg      |

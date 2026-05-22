@@ -1,7 +1,5 @@
 # TODO
 
-- [ ] **chore!:** Restructure variable names
-- [ ] **feat:** Add color option `@pwlite_color_session_icon`
 - [ ] Is `@pwlite_color_win_current_sep` unused ? separator not drawn ?
 - [ ] **feat:** Change session title color when in visual-mode
 - [ ] **fix:** Remove dedundant window name padding when `@...separator` is ``
@@ -10,7 +8,6 @@
 - [ ] **feat:** Enable tmux-prefix-highlight with `#{prefix_highlight}`
 - [ ] **feat:** Enable hostname
 - [ ] **feat:** Add session num (with @show-session-num option)
-- [ ] **docs:** Add some color variations for `@pwlite_color_primary/secondary/accent`
 - [ ] Displaying `battery` or not depends on user (Should be modifiable)
 - [ ] Make status modifiable? (e.g. Swap date & time position, Add some plugin, Remove tmux-battery)
 
