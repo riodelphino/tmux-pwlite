@@ -49,21 +49,21 @@ set_vars() {
     C_ACCENT=$(get_opt "@pwlite_color_accent" "colour39")
 
     # Window (Normal)
-    C_WIN_NORMAL_NUM=$(get_opt "@pwlite_color_win_normal_num" "$C_LIGHT")
-    C_WIN_NORMAL_SEP=$(get_opt "@pwlite_color_win_normal_sep" "$C_LIGHTER")
-    C_WIN_NORMAL_NAME=$(get_opt "@pwlite_color_win_normal_name" "$C_LIGHTER")
-    C_WIN_NORMAL_BG=$(get_opt "@pwlite_color_win_normal_bg" "$C_DARK")
+    C_WIN_NUM=$(get_opt "@pwlite_color_win_normal_num" "$C_LIGHT")
+    C_WIN_SEP=$(get_opt "@pwlite_color_win_normal_sep" "$C_LIGHTER")
+    C_WIN_NAME=$(get_opt "@pwlite_color_win_normal_name" "$C_LIGHTER")
+    C_WIN_BG=$(get_opt "@pwlite_color_win_normal_bg" "$C_DARK")
 
     # Window (Current)
-    C_WIN_CURRENT_NUM=$(get_opt "@pwlite_color_win_current_num" "$C_SECONDARY")
-    C_WIN_CURRENT_SEP=$(get_opt "@pwlite_color_win_current_sep" "$C_SECONDARY")
-    C_WIN_CURRENT_NAME=$(get_opt "@pwlite_color_win_current_name" "$C_LIGHTER")
-    C_WIN_CURRENT_BG=$(get_opt "@pwlite_color_win_current_bg" "$C_PRIMARY")
+    C_WIN_ACTIVE_NUM=$(get_opt "@pwlite_color_win_active_num" "$C_SECONDARY")
+    C_WIN_ACTIVE_SEP=$(get_opt "@pwlite_color_win_active_sep" "$C_SECONDARY")
+    C_WIN_ACTIVE_NAME=$(get_opt "@pwlite_color_win_active_name" "$C_LIGHTER")
+    C_WIN_ACTIVE_BG=$(get_opt "@pwlite_color_win_active_bg" "$C_PRIMARY")
 
     # Session
-    C_SESSION_NUM=$(get_opt "@pwlite_color_session_num" "$C_ACCENT")
-    C_SESSION_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
-    C_SESSION_BG=$(get_opt "@pwlite_color_session_bg" "$C_DARK")
+    C_SES_BG=$(get_opt "@pwlite_color_session_bg" "$C_DARK")
+    C_SES_NUM=$(get_opt "@pwlite_color_session_num" "$C_ACCENT")
+    C_SES_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
 
     # Status
     C_STATUS_FG=$(get_opt "@pwlite_color_status_fg" "$C_LIGHTER")
@@ -117,7 +117,7 @@ sep() {
 
 set_status() {
     # Status
-    session_name="#[fg=$C_SESSION_NAME,bg=$C_SESSION_BG,bold] $ICON_SESSION#S $(sep R solid "$C_SESSION_BG" "$C_STATUS_BG")"
+    session="#[fg=$C_SES_NAME,bg=$C_SES_BG,bold] $ICON_SESSION#S $(sep R solid "$C_SES_BG" "$C_STATUS_BG")"
     time="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
     date="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
     battery="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
@@ -125,21 +125,21 @@ set_status() {
     set_opt "status-bg" "$C_STATUS_BG"
     set_opt "status-fg" "$C_STATUS_FG"
     set_opt "status-attr" "none"
-    set_opt "status-left" "$session_name"
+    set_opt "status-left" "$session"
     set_opt "status-right" "#{prefix_highlight} $time $date $battery $hostname"
 }
 
 set_window() {
     # Window
-    window_status_num_normal="$(sep R solid "$C_DARKER" "$C_WIN_NORMAL_BG") #[fg=$C_WIN_NORMAL_NUM,bg=$C_WIN_NORMAL_BG,nobold]#I"
-    window_status_name_normal="#[fg=$C_WIN_NORMAL_NAME,bg=$C_WIN_NORMAL_BG]#W $(sep R solid "$C_WIN_NORMAL_BG" "$C_DARKER")"
-    window_status_num_current="$(sep R solid $C_DARKER $C_WIN_CURRENT_BG) #[fg=$C_WIN_CURRENT_NUM,bg=$C_WIN_CURRENT_BG,bold]#I"
-    window_status_name_current="#[fg=$C_WIN_CURRENT_NAME,bg=$C_WIN_CURRENT_BG,bold]#W $(sep R solid "$C_WIN_CURRENT_BG" "$C_DARKER")"
-    set_opt "window-status-format" "$window_status_num_normal $window_status_name_normal"
-    set_opt "window-status-current-format" "$window_status_num_current $window_status_name_current"
+    win_status_num="$(sep R solid "$C_DARKER" "$C_WIN_BG") #[fg=$C_WIN_NUM,bg=$C_WIN_BG,nobold]#I"
+    win_status_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid "$C_WIN_BG" "$C_DARKER")"
+    win_status_num_active="$(sep R solid $C_DARKER $C_WIN_ACTIVE_BG) #[fg=$C_WIN_ACTIVE_NUM,bg=$C_WIN_ACTIVE_BG,bold]#I"
+    win_status_name_active="#[fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG,bold]#W $(sep R solid "$C_WIN_ACTIVE_BG" "$C_DARKER")"
+    set_opt "window-status-format" "$win_status_num $win_status_name"
+    set_opt "window-status-active-format" "$win_status_num_active $win_status_name_active"
     set_opt "window-status-separator" ""
-    set_optw "window-status-style" "fg=$C_WIN_NORMAL_NAME,bg=$C_WIN_NORMAL_BG"
-    set_optw "window-status-current-style" "fg=$C_WIN_CURRENT_NAME,bg=$C_WIN_CURRENT_BG"
+    set_optw "window-status-style" "fg=$C_WIN_NAME,bg=$C_WIN_BG"
+    set_optw "window-status-active-style" "fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG"
 }
 
 set_message() {
