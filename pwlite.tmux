@@ -24,7 +24,7 @@ set_optw() {
 
 set_vars() {
     # --- Icons ---
-    ICON_SESSION=$(get_opt "@pwlite_icon_session" " ")
+    ICON_SESSION=$(get_opt "@pwlite_icon_session" "")
 
     # --- Separator ---
     SEP_SOLID_L=$(get_opt "@pwlite_separator_solid_l" "")
@@ -47,14 +47,15 @@ set_vars() {
     C_DARK=$(get_opt "@pwlite_color_dark" "colour237")
     C_DARKER=$(get_opt "@pwlite_color_darker" "colour235")
     C_ACCENT=$(get_opt "@pwlite_color_accent" "colour39")
+    C_ACCENT2=$(get_opt "@pwlite_color_accent2" "colour3")
 
-    # Window (Normal)
+    # Window
     C_WIN_NUM=$(get_opt "@pwlite_color_win_normal_num" "$C_LIGHT")
     C_WIN_SEP=$(get_opt "@pwlite_color_win_normal_sep" "$C_LIGHTER")
     C_WIN_NAME=$(get_opt "@pwlite_color_win_normal_name" "$C_LIGHTER")
     C_WIN_BG=$(get_opt "@pwlite_color_win_normal_bg" "$C_DARK")
 
-    # Window (Current)
+    # Window (Active)
     C_WIN_ACTIVE_NUM=$(get_opt "@pwlite_color_win_active_num" "$C_SECONDARY")
     C_WIN_ACTIVE_SEP=$(get_opt "@pwlite_color_win_active_sep" "$C_SECONDARY")
     C_WIN_ACTIVE_NAME=$(get_opt "@pwlite_color_win_active_name" "$C_LIGHTER")
@@ -65,6 +66,12 @@ set_vars() {
     C_SES_ICON=$(get_opt "@pwlite_color_session_icon" "$C_ACCENT")
     C_SES_NUM=$(get_opt "@pwlite_color_session_num" "$C_ACCENT")
     C_SES_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
+
+    # Session (pane_in_mode)
+    C_SES_COPY_BG=$(get_opt "@pwlite_color_session_copy_bg" "$C_ACCENT2")
+    C_SES_COPY_ICON=$(get_opt "@pwlite_color_session_copy_icon" "$C_DARKER")
+    C_SES_COPY_NUM=$(get_opt "@pwlite_color_session_copy_num" "$C_DARKER")
+    C_SES_COPY_NAME=$(get_opt "@pwlite_color_session_copy_name" "$C_DARKER")
 
     # Status
     C_STATUS_FG=$(get_opt "@pwlite_color_status_fg" "$C_LIGHTER")
@@ -116,13 +123,37 @@ sep() {
     printf '#[fg=%s,bg=%s,%s]%s' "$fg" "$bg" "$deco" "$char"
 }
 
+# is_copy_mode() {
+#     tmux display-message -p '#{pane_in_mode}'
+# }
+
+mode_color() {
+    color_normal="$1"
+    color_mode="$2"
+    echo "#{?pane_in_mode,$color_mode,$color_normal}"
+}
+
 set_status() {
-    # Status
-    session="#[fg=$C_SES_ICON,bg=$C_SES_BG,bold] $ICON_SESSION#[fg=$C_SES_NAME,bg=$C_SES_BG,bold]#S $(sep R solid "$C_SES_BG" "$C_STATUS_BG")"
+    # Left (session)
+    session_icon_fg="$(mode_color $C_SES_ICON $C_SES_COPY_ICON)"
+    session_icon_bg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_icon="#[fg=$session_icon_fg,bg=$session_icon_bg,bold] $ICON_SESSION"
+    session_name_fg="$(mode_color $C_SES_NAME $C_SES_COPY_NAME)"
+    session_name_bg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_name="#[fg=$session_name_fg,bg=$session_name_bg,bold]#S"
+    session_sep_fg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_sep_bg="$(mode_color $C_BG $C_BG)"
+    session_sep="$(sep R solid $session_sep_fg $session_sep_bg)"
+    session="$session_icon $session_name $session_sep"
+    # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite-theme/log # DEBUG:
+
+    # Right (time, date, battery, hostname)
     time="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
     date="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
     battery="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
-    # hostname="$(separator L solid "$C_DARKER" "$C_DARK")#H"
+    hostname="$(separator L solid "$C_DARKER" "$C_DARK")#H" # TODO: Unused
+
+    # Set status
     set_opt "status-bg" "$C_STATUS_BG"
     set_opt "status-fg" "$C_STATUS_FG"
     set_opt "status-attr" "none"

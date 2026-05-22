@@ -1,6 +1,7 @@
 # TODO
 
 - [ ] **refactor:** Replace `*_num` to `*_id`
+- [ ] Add mode-style color via `set_opt "mode-style" "bg=$C_SES_COPY_BG,fg=$C_SES_COPY_FG"`
 - [ ] Is `@pwlite_color_win_current_sep` unused ? separator not drawn ?
 - [ ] **fix:** Remove dedundant window name padding when `@...separator` is ``
 - [ ] **fix:** Check if `tmux-battery` is installed
@@ -15,6 +16,8 @@
 
 | Category    | Title                       | Internal Varriable | Tmux Variable                   | Note             |
 | ----------- | --------------------------- | ------------------ | ------------------------------- | ---------------- |
+|  Main      | Accent                      | C_ACCENT           | @pwlite_color_accent            |                  | * Add others
+|  Main      | Accent2                     | C_ACCENT2          | @pwlite_color_accent2           |                  |
 |  Main      | Background                  | C_BG               | @pwlite_color_bg                |                  |
 |  Main      | Foreground                  | C_FG               | @pwlite_color_fg                |                  |
 |  Session   | Session Background          | C_SES_BG           | @pwlite_color_session_bg        |                  |
