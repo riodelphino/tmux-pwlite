@@ -172,10 +172,10 @@ set_status() {
 
 set_window() {
     # Window
-    win_id="$(sep R solid $C_DARKER $C_WIN_BG) #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
-    win_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid $C_WIN_BG $C_DARKER)"
-    win_cur_id="$(sep R solid $C_DARKER $C_WIN_CUR_BG) #[fg=$C_WIN_CUR_ID,bg=$C_WIN_CUR_BG,bold]#I"
-    win_cur_name="#[fg=$C_WIN_CUR_NAME,bg=$C_WIN_CUR_BG,bold]#W $(sep R solid $C_WIN_CUR_BG $C_DARKER)"
+    local win_id="$(sep R solid $C_DARKER $C_WIN_BG) #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
+    local win_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid $C_WIN_BG $C_DARKER)"
+    local win_cur_id="$(sep R solid $C_DARKER $C_WIN_CUR_BG) #[fg=$C_WIN_CUR_ID,bg=$C_WIN_CUR_BG,bold]#I"
+    local win_cur_name="#[fg=$C_WIN_CUR_NAME,bg=$C_WIN_CUR_BG,bold]#W $(sep R solid $C_WIN_CUR_BG $C_DARKER)"
     set_opt "window-status-format" "$win_id $win_name"
     set_opt "window-status-current-format" "$win_cur_id $win_cur_name"
     set_opt "window-status-separator" ""
@@ -225,7 +225,8 @@ set_config() {
 }
 
 load_theme() {
-    theme="$(get_opt "@pwlite_theme" "default")"
+    local theme="$(get_opt "@pwlite_theme" "default")"
+    local theme_path
 
     if [[ -f "$theme" ]]; then
         theme_path="$theme"
