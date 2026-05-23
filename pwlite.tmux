@@ -91,7 +91,7 @@ set_vars() {
 
     # Message
     C_MSG_FG=$(get_opt "@pwlite_color_message_fg" "$C_LIGHTER")
-    C_MSN_BG=$(get_opt "@pwlite_color_message_bg" "$C_DARKER")
+    C_MSG_BG=$(get_opt "@pwlite_color_message_bg" "$C_DARKER")
     C_MSG_COM_FG=$(get_opt "@pwlite_color_message_command_fg" "$C_PRIMARY")
     C_MSG_COM_BG=$(get_opt "@pwlite_color_message_command_bg" "$C_DARKER")
 
@@ -185,7 +185,7 @@ set_window() {
 set_message() {
     # Messages
     set_opt "message-fg" "$C_MSG_FG"
-    set_opt "message-bg" "$C_MSN_BG"
+    set_opt "message-bg" "$C_MSG_BG"
     set_opt "message-command-fg" "$C_MSG_COM_FG"
     set_opt "message-command-bg" "$C_MSG_COM_BG"
 }
