@@ -89,54 +89,56 @@ set -gu @pwlite_color_win_bg
 ### Colors
 
 Color options
-| Category               | Option Name                           | Default               |
-| ---------------------- | ------------------------------------- | --------------------- |
-| Presets                |                                       |                       |
-|                        | @pwlite_color_fg                      | colour253             |
-|                        | @pwlite_color_bg                      | colour236             |
-|                        | @pwlite_color_primary                 | colour31              |
-|                        | @pwlite_color_secondary               | colour81              |
-|                        | @pwlite_color_lighter                 | colour231             |
-|                        | @pwlite_color_light                   | colour244             |
-|                        | @pwlite_color_dark                    | colour237             |
-|                        | @pwlite_color_darker                  | colour235             |
-|                        | @pwlite_color_accent                  | colour208             |
-| Window                 |                                       |                       |
-|                        | @pwlite_color_win_id                  | @pwlite_color_light   |
-|                        | @pwlite_color_win_sep                 | @pwlite_color_lighter |
-|                        | @pwlite_color_win_name                | @pwlite_color_lighter |
-|                        | @pwlite_color_win_bg                  | @pwlite_color_dark    |
-| Window (Active)        |                                       |                       |
-|                        | @pwlite_color_win_active_id           | @pwlite_color_primary |
-|                        | @pwlite_color_win_active_sep          | @pwlite_color_primary |
-|                        | @pwlite_color_win_active_name         | @pwlite_color_lighter |
-|                        | @pwlite_color_win_active_bg           | @pwlite_color_primary |
-| Session                |                                       |                       |
-|                        | @pwlite_color_session_icon            | @pwlite_color_accent  |
-|                        | @pwlite_color_session_id              | @pwlite_color_accent  |
-|                        | @pwlite_color_session_name            | @pwlite_color_accent  |
-|                        | @pwlite_color_session_bg              | @pwlite_color_bg      |
-| Session (pane_in_mode) |                                       |                       |
-|                        | @pwlite_color_session_mode_icon       | @pwlite_color_darker  |
-|                        | @pwlite_color_session_mode_id         | @pwlite_color_darker  |
-|                        | @pwlite_color_session_mode_name       | @pwlite_color_darker  |
-|                        | @pwlite_color_session_mode_bg         | @pwlite_color_accent2 |
-| Status                 |                                       |                       |
-|                        | @pwlite_color_status_fg               | @pwlite_color_lighter |
-|                        | @pwlite_color_status_bg               | @pwlite_color_darker  |
-| Pane Border            |                                       |                       |
-|                        | @pwlite_color_pane_border_normal_fg   | @pwlite_color_darker  |
-|                        | @pwlite_color_pane_border_active_fg   | @pwlite_color_primary |
-| Display Panes          |                                       |                       |
-|                        | @pwlite_color_display_panes_normal_fg | @pwlite_color_fg      |
-|                        | @pwlite_color_display_panes_active_fg | @pwlite_color_primary |
-| Message                |                                       |                       |
-|                        | @pwlite_color_message_fg              | @pwlite_color_lighter |
-|                        | @pwlite_color_message_bg              | @pwlite_color_darker  |
-|                        | @pwlite_color_message_command_fg      | @pwlite_color_primary |
-|                        | @pwlite_color_message_command_bg      | @pwlite_color_darker  |
-| Clock Mode             |                                       |                       |
-|                        | @pwlite_color_clock_mode              | @pwlite_color_primary |
+| Category                 | Option Name                           | Default               | Internal Variable       |
+| ------------------------ | ------------------------------------- | --------------------- | ----------------------- |
+| ● Base                   |                                       |                       |                         |
+|                          | @pwlite_color_fg                      | colour253             | C_FG                    |
+|                          | @pwlite_color_bg                      | colour236             | C_BG                    |
+|                          | @pwlite_color_primary                 | colour31              | C_PRIMARY               |
+|                          | @pwlite_color_secondary               | colour81              | C_SECONDARY             |
+|                          | @pwlite_color_lighter                 | colour231             | C_LIGHTER               |
+|                          | @pwlite_color_light                   | colour244             | C_LIGHT                 |
+|                          | @pwlite_color_dark                    | colour237             | C_DARK                  |
+|                          | @pwlite_color_darker                  | colour235             | C_DARKER                |
+|                          | @pwlite_color_accent                  | colour208             | C_ACCENT                |
+|                          | @pwlite_color_accent2                 | colour3               | C_ACCENT2               |
+| 󱂩 Status                 |                                       |                       |                         |
+|                          | @pwlite_color_status_fg               | @pwlite_color_lighter | C_STATUS_FG             |
+|                          | @pwlite_color_status_bg               | @pwlite_color_darker  | C_STATUS_BG             |
+|  Session                |                                       |                       |                         |
+|                          | @pwlite_color_session_icon            | @pwlite_color_accent  | C_SES_ICON              |
+|                          | @pwlite_color_session_id              | @pwlite_color_accent  | C_SES_ID                |
+|                          | @pwlite_color_session_name            | @pwlite_color_accent  | C_SES_NAME              |
+|                          | @pwlite_color_session_bg              | @pwlite_color_bg      | C_SES_BG                |
+|  Session (pane_in_mode) |                                       |                       |                         |
+|                          | @pwlite_color_session_mode_icon       | @pwlite_color_darker  | C_SES_MODE_ICON         |
+|                          | @pwlite_color_session_mode_id         | @pwlite_color_darker  | C_SES_MODE_ID           |
+|                          | @pwlite_color_session_mode_name       | @pwlite_color_darker  | C_SES_MODE_NAME         |
+|                          | @pwlite_color_session_mode_bg         | @pwlite_color_accent2 | C_SES_MODE_BG           |
+|  Window                 |                                       |                       |                         |
+|                          | @pwlite_color_win_id                  | @pwlite_color_light   | C_WIN_ID                |
+|                          | @pwlite_color_win_sep                 | @pwlite_color_lighter | C_WIN_SEP               |
+|                          | @pwlite_color_win_name                | @pwlite_color_lighter | C_WIN_NAME              |
+|                          | @pwlite_color_win_bg                  | @pwlite_color_dark    | C_WIN_BG                |
+|  Window (Active)        |                                       |                       |                         |
+|                          | @pwlite_color_win_active_id           | @pwlite_color_primary | C_WIN_ACTIVE_ID         |
+|                          | @pwlite_color_win_active_sep          | @pwlite_color_primary | C_WIN_ACTIVE_SEP        |
+|                          | @pwlite_color_win_active_name         | @pwlite_color_lighter | C_WIN_ACTIVE_NAME       |
+|                          | @pwlite_color_win_active_bg           | @pwlite_color_primary | C_WIN_ACTIVE_BG         |
+|  Pane Border            |                                       |                       |                         |
+|                          | @pwlite_color_pane_border_fg          | @pwlite_color_darker  | C_PANE_BORDER_FG        |
+|                          | @pwlite_color_pane_border_fg_active   | @pwlite_color_primary | C_PANE_BORDER_ACTIVE_FG |
+|  Display Panes          |                                       |                       |                         |
+|                          | @pwlite_color_display_panes_fg        | @pwlite_color_fg      | C_DISP_PANES_FG         |
+|                          | @pwlite_color_display_panes_active_fg | @pwlite_color_primary | C_DISP_PANES_ACTIVE_FG  |
+| 󰍪 Message                |                                       |                       |                         |
+|                          | @pwlite_color_message_fg              | @pwlite_color_lighter | C_MSG_FG                |
+|                          | @pwlite_color_message_bg              | @pwlite_color_darker  | C_MSG_BG                |
+| 󰍪 Message (Command)      |                                       |                       |                         |
+|                          | @pwlite_color_message_command_fg      | @pwlite_color_primary | C_MSG_COM_FG            |
+|                          | @pwlite_color_message_command_bg      | @pwlite_color_darker  | C_MSG_COM_FG            |
+|  Clock Mode             |                                       |                       |                         |
+|                          | @pwlite_color_clock_mode              | @pwlite_color_primary | C_CLOCK_MODE            |
 
 ### Plugins Support
 

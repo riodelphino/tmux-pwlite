@@ -50,10 +50,10 @@ set_vars() {
     C_ACCENT2=$(get_opt "@pwlite_color_accent2" "colour3")
 
     # Window
-    C_WIN_ID=$(get_opt "@pwlite_color_win_normal_id" "$C_LIGHT")
-    C_WIN_SEP=$(get_opt "@pwlite_color_win_normal_sep" "$C_LIGHTER")
-    C_WIN_NAME=$(get_opt "@pwlite_color_win_normal_name" "$C_LIGHTER")
-    C_WIN_BG=$(get_opt "@pwlite_color_win_normal_bg" "$C_DARK")
+    C_WIN_ID=$(get_opt "@pwlite_color_win_id" "$C_LIGHT")
+    C_WIN_SEP=$(get_opt "@pwlite_color_win_sep" "$C_LIGHTER")
+    C_WIN_NAME=$(get_opt "@pwlite_color_win_name" "$C_LIGHTER")
+    C_WIN_BG=$(get_opt "@pwlite_color_win_bg" "$C_DARK")
 
     # Window (Active)
     C_WIN_ACTIVE_ID=$(get_opt "@pwlite_color_win_active_id" "$C_SECONDARY")
@@ -68,32 +68,32 @@ set_vars() {
     C_SES_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
 
     # Session (pane_in_mode)
-    C_SES_COPY_BG=$(get_opt "@pwlite_color_session_copy_bg" "$C_ACCENT2")
-    C_SES_COPY_ICON=$(get_opt "@pwlite_color_session_copy_icon" "$C_DARKER")
-    C_SES_COPY_ID=$(get_opt "@pwlite_color_session_copy_id" "$C_DARKER")
-    C_SES_COPY_NAME=$(get_opt "@pwlite_color_session_copy_name" "$C_DARKER")
+    C_SES_MODE_BG=$(get_opt "@pwlite_color_session_mode_bg" "$C_ACCENT2")
+    C_SES_MODE_ICON=$(get_opt "@pwlite_color_session_mode_icon" "$C_DARKER")
+    C_SES_MODE_ID=$(get_opt "@pwlite_color_session_mode_id" "$C_DARKER")
+    C_SES_MODE_NAME=$(get_opt "@pwlite_color_session_mode_name" "$C_DARKER")
 
     # Status
     C_STATUS_FG=$(get_opt "@pwlite_color_status_fg" "$C_LIGHTER")
     C_STATUS_BG=$(get_opt "@pwlite_color_status_bg" "$C_DARKER")
 
     # Pane Border
-    C_PANE_BORDER_NORMAL_FG=$(get_opt "@pwlite_color_pane_border_normal_fg" "$C_DARKER")
-    C_PANE_BORDER_ACTIVE_FG=$(get_opt "@pwlite_color_pane_border_active_fg" "$C_PRIMARY")
+    C_PANE_BORDER_FG=$(get_opt "@pwlite_color_pane_border_normal_fg" "$C_DARKER")
+    C_PANE_BORDER_ACTIVE_FG=$(get_opt "@pwlite_color_pane_active_border_fg" "$C_PRIMARY")
 
     # Display Pane
-    C_DISPLAY_PANES_NORMAL_FG=$(get_opt "@pwlite_color_display_panes_normal_fg" "$C_FG")
-    C_DISPLAY_PANES_ACTIVE_FG=$(get_opt "@pwlite_color_display_panes_active_fg" "$C_PRIMARY")
+    C_DISPLAY_PANES_FG=$(get_opt "@pwlite_color_display_panes_normal_fg" "$C_FG")
+    C_DISPLAY_PANES_ACTIVE_FG=$(get_opt "@pwlite_color_display_active_panes_fg" "$C_PRIMARY")
 
     # Prefix Highlight
     C_PREFIX_HIGHLIGHT_FG=$(get_opt "@pwlite_color_prefix_highlight_fg" "$C_LIGHTER")
     C_PREFIX_HIGHLIGHT_BG=$(get_opt "@pwlite_color_prefix_highlight_bg" "$C_PRIMARY")
 
     # Message
-    C_MESSAGE_FG=$(get_opt "@pwlite_color_message_fg" "$C_LIGHTER")
-    C_MESSAGE_BG=$(get_opt "@pwlite_color_message_bg" "$C_DARKER")
-    C_MESSAGE_COMMAND_FG=$(get_opt "@pwlite_color_message_command_fg" "$C_PRIMARY")
-    C_MESSAGE_COMMAND_BG=$(get_opt "@pwlite_color_message_command_bg" "$C_DARKER")
+    C_MSG_FG=$(get_opt "@pwlite_color_message_fg" "$C_LIGHTER")
+    C_MSN_BG=$(get_opt "@pwlite_color_message_bg" "$C_DARKER")
+    C_MSG_COM_FG=$(get_opt "@pwlite_color_message_command_fg" "$C_PRIMARY")
+    C_MSG_COM_BG=$(get_opt "@pwlite_color_message_command_bg" "$C_DARKER")
 
     # Clock Mode
     C_CLOCK_MODE=$(get_opt "@pwlite_color_clock_mode" "$C_PRIMARY")
@@ -135,23 +135,25 @@ mode_color() {
 
 set_status() {
     # Left (session)
-    session_icon_fg="$(mode_color $C_SES_ICON $C_SES_COPY_ICON)"
-    session_icon_bg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_icon_fg="$(mode_color $C_SES_ICON $C_SES_MODE_ICON)"
+    session_icon_bg="$(mode_color $C_SES_BG $C_SES_MODE_BG)"
     session_icon="#[fg=$session_icon_fg,bg=$session_icon_bg,bold] $ICON_SESSION"
-    session_name_fg="$(mode_color $C_SES_NAME $C_SES_COPY_NAME)"
-    session_name_bg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_name_fg="$(mode_color $C_SES_NAME $C_SES_MODE_NAME)"
+    session_name_bg="$(mode_color $C_SES_BG $C_SES_MODE_BG)"
     session_name="#[fg=$session_name_fg,bg=$session_name_bg,bold]#S"
-    session_sep_fg="$(mode_color $C_SES_BG $C_SES_COPY_BG)"
+    session_sep_fg="$(mode_color $C_SES_BG $C_SES_MODE_BG)"
     session_sep_bg="$(mode_color $C_BG $C_BG)"
     session_sep="$(sep R solid $session_sep_fg $session_sep_bg)"
     session="$session_icon $session_name $session_sep"
     # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite-theme/log # DEBUG:
 
     # Right (time, date, battery, hostname)
-    time="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
-    date="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
-    battery="$(sep L thin "$C_LIGHT" "$C_DARK")#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
-    hostname="$(separator L solid "$C_DARKER" "$C_DARK")#H" # TODO: Unused
+    time="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
+    date="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
+    battery="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
+    hostname_fg="$(mode_color $C_ACCENT $C_ACCENT)"
+    hostname_bg="$(mode_color $C_DARK $C_DARK)"
+    # hostname="$(sep L solid $C_DARK $C_DARK)#[fg=$hostname_fg,bg=$hostname_bg]#H" # TODO: Unused
 
     # Set status
     set_opt "status-bg" "$C_STATUS_BG"
@@ -163,12 +165,12 @@ set_status() {
 
 set_window() {
     # Window
-    win_status_id="$(sep R solid "$C_DARKER" "$C_WIN_BG") #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
-    win_status_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid "$C_WIN_BG" "$C_DARKER")"
-    win_status_id_active="$(sep R solid $C_DARKER $C_WIN_ACTIVE_BG) #[fg=$C_WIN_ACTIVE_ID,bg=$C_WIN_ACTIVE_BG,bold]#I"
-    win_status_name_active="#[fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG,bold]#W $(sep R solid "$C_WIN_ACTIVE_BG" "$C_DARKER")"
-    set_opt "window-status-format" "$win_status_id $win_status_name"
-    set_opt "window-status-active-format" "$win_status_id_active $win_status_name_active"
+    win_id="$(sep R solid $C_DARKER $C_WIN_BG) #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
+    win_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid $C_WIN_BG $C_DARKER)"
+    win_active_id="$(sep R solid $C_DARKER $C_WIN_ACTIVE_BG) #[fg=$C_WIN_ACTIVE_ID,bg=$C_WIN_ACTIVE_BG,bold]#I"
+    win_active_name="#[fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG,bold]#W $(sep R solid $C_WIN_ACTIVE_BG $C_DARKER)"
+    set_opt "window-status-format" "$win_id $win_name"
+    set_opt "window-status-active-format" "$win_active_id $win_active_name"
     set_opt "window-status-separator" ""
     set_optw "window-status-style" "fg=$C_WIN_NAME,bg=$C_WIN_BG"
     set_optw "window-status-active-style" "fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG"
@@ -176,18 +178,18 @@ set_window() {
 
 set_message() {
     # Messages
-    set_opt "message-fg" "$C_MESSAGE_FG"
-    set_opt "message-bg" "$C_MESSAGE_BG"
-    set_opt "message-command-fg" "$C_MESSAGE_COMMAND_FG"
-    set_opt "message-command-bg" "$C_MESSAGE_COMMAND_BG"
+    set_opt "message-fg" "$C_MSG_FG"
+    set_opt "message-bg" "$C_MSN_BG"
+    set_opt "message-command-fg" "$C_MSG_COM_FG"
+    set_opt "message-command-bg" "$C_MSG_COM_BG"
 }
 
 set_pane() {
     # Pane border
-    set_opt "pane-border-style" "fg=$C_PANE_BORDER_NORMAL_FG"
+    set_opt "pane-border-style" "fg=$C_PANE_BORDER_FG"
     set_opt "pane-active-border-style" "fg=$C_PANE_BORDER_ACTIVE_FG"
-    set_opt "display-panes-colour" "$C_DISPLAY_PANES_NORMAL_FG"
-    set_opt "display-panes-active-colour" "$C_DISPLAY_PANES_ACTIVE_FG"
+    set_opt "display-panes-colour" "$C_DISPLAY_PANES_FG"               # TODO: Add to table in README.md
+    set_opt "display-panes-active-colour" "$C_DISPLAY_PANES_ACTIVE_FG" # TODO: Add to table in README.md
 }
 
 # Plugin supports

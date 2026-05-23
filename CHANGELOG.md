@@ -2,6 +2,7 @@
 
 ## [1.2.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.2.0) (2026-05-22)
 
+* **chore!:** Rename tmux/bash variables
 * **chore!:** Replace `*_num` to `*_id` in variable name
 * **feat:** Change session color in status, when in `pane_in_mode`
 * **docs:** Replace `title` to `name` in variable table in `TODO.md`
