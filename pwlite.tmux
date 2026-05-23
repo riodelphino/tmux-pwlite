@@ -148,7 +148,8 @@ set_status() {
     # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite-theme/log # DEBUG:
 
     # Right (time, date, battery, hostname)
-    time="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT"
+    # time="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT" # thin style on the leftmost
+    time="$(sep L solid $C_DARK $C_DARKER)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT" # solid style on the leftmost
     date="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $DATE_FORMAT"
     battery="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] #{battery_color_charge_fg}#{battery_icon} #{battery_percentage}"
     hostname_fg="$(mode_color $C_ACCENT $C_ACCENT)"
