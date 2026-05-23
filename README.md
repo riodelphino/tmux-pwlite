@@ -9,7 +9,7 @@ Inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-the
 ## 🚀 Features
 
 - Light weight (Low CPU consumption)
-- Easy config (via tmux @options)
+- Support builtin/custom themes
 
 ## 🖼️ Screenshots
 
@@ -21,7 +21,8 @@ Includes:
 ## ⚠️ Breaking Changes
 
 - v1.2.0
-    - Restructure tmux variable names
+    - Add builtin/custom theme support
+    - Deprecate almost `@pwlite_*` variables
 - v1.1.1
     - Restructure color variables
 
@@ -52,105 +53,107 @@ Includes:
 
 ## 🛠️ Configuration
 
-Set option:
+Set followings in `tmux.conf`
+
+Change color theme:
 ```tmux
-# Set color name
-set -g @pwlite_color_win_bg "colour237"
-# Set RGB color code
-set -g @pwlite_color_win_bg "#3a3a3a"
+# Default
+set -g @pwlite_theme "default"
+# Set a builtin theme
+set -g @pwlite_theme "onedark"
+# Set user-defined theme `$XDG_COFIG_HOME/tmux-pwlite-theme/themes/my-custom-theme.sh`
+set -g @pwlite_theme "my-custom-theme"
 ```
 Unset the option:
 ```tmux
-# Use default value
-set -gu @pwlite_color_win_bg
+# Use default theme
+set -gu @pwlite_theme
 ```
 
-### Icons
 
-| Option Name          | Default |
-| -------------------- | ------- |
-| @pwlite_icon_session |        |
+## Themes
 
+### Builtin themes
 
-### Separators
+- default
+- onedark (Still need improvement)
 
-| Option Name               | Default |
-| ------------------------- | ------- |
-| @pwlite_separator_solid_l |        |
-| @pwlite_separator_solid_r |        |
-| @pwlite_separator_thin_l  |        |
-| @pwlite_separator_thin_r  |        |
+Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite-theme/themes/*.sh`
 
-### Formats
+### Add Custom Themes
 
-| Option Name         | Default  |
-| ------------------- | -------- |
-| @pwlite_time_format | %H:%M    |
-| @pwlite_date_format | %Y-%m-%d |
+To customize your own theme, copy one of builtin theme into custom theme directory:
+```bash
+mkdir -r ~/.config/tmux-pwlite-theme/themes
+cd ~/.config/tmux-pwlite-theme/themes
+cp ~/.config/tmux/tpm/plugins/tmux-pwlite-theme/themes/default.sh ./my-custom-theme.sh
+```
+Then, edit it.
 
-### Colors
-
-Color options
-| Category                 | Option Name                           | Default               | Internal Variable       |
-| ------------------------ | ------------------------------------- | --------------------- | ----------------------- |
-| ● Base                   |                                       |                       |                         |
-|                          | @pwlite_color_fg                      | colour253             | C_FG                    |
-|                          | @pwlite_color_bg                      | colour236             | C_BG                    |
-|                          | @pwlite_color_primary                 | colour31              | C_PRIMARY               |
-|                          | @pwlite_color_secondary               | colour81              | C_SECONDARY             |
-|                          | @pwlite_color_lighter                 | colour231             | C_LIGHTER               |
-|                          | @pwlite_color_light                   | colour244             | C_LIGHT                 |
-|                          | @pwlite_color_dark                    | colour237             | C_DARK                  |
-|                          | @pwlite_color_darker                  | colour235             | C_DARKER                |
-|                          | @pwlite_color_accent                  | colour208             | C_ACCENT                |
-|                          | @pwlite_color_accent2                 | colour3               | C_ACCENT2               |
-| 󱂩 Status                 |                                       |                       |                         |
-|                          | @pwlite_color_status_fg               | @pwlite_color_lighter | C_STATUS_FG             |
-|                          | @pwlite_color_status_bg               | @pwlite_color_darker  | C_STATUS_BG             |
-|  Session                |                                       |                       |                         |
-|                          | @pwlite_color_session_icon            | @pwlite_color_accent  | C_SES_ICON              |
-|                          | @pwlite_color_session_id              | @pwlite_color_accent  | C_SES_ID                |
-|                          | @pwlite_color_session_name            | @pwlite_color_accent  | C_SES_NAME              |
-|                          | @pwlite_color_session_bg              | @pwlite_color_bg      | C_SES_BG                |
-|  Session (pane_in_mode) |                                       |                       |                         |
-|                          | @pwlite_color_session_mode_icon       | @pwlite_color_darker  | C_SES_MODE_ICON         |
-|                          | @pwlite_color_session_mode_id         | @pwlite_color_darker  | C_SES_MODE_ID           |
-|                          | @pwlite_color_session_mode_name       | @pwlite_color_darker  | C_SES_MODE_NAME         |
-|                          | @pwlite_color_session_mode_bg         | @pwlite_color_accent2 | C_SES_MODE_BG           |
-|  Window                 |                                       |                       |                         |
-|                          | @pwlite_color_win_id                  | @pwlite_color_light   | C_WIN_ID                |
-|                          | @pwlite_color_win_sep                 | @pwlite_color_lighter | C_WIN_SEP               |
-|                          | @pwlite_color_win_name                | @pwlite_color_lighter | C_WIN_NAME              |
-|                          | @pwlite_color_win_bg                  | @pwlite_color_dark    | C_WIN_BG                |
-|  Window (Active)        |                                       |                       |                         |
-|                          | @pwlite_color_win_active_id           | @pwlite_color_primary | C_WIN_ACTIVE_ID         |
-|                          | @pwlite_color_win_active_sep          | @pwlite_color_primary | C_WIN_ACTIVE_SEP        |
-|                          | @pwlite_color_win_active_name         | @pwlite_color_lighter | C_WIN_ACTIVE_NAME       |
-|                          | @pwlite_color_win_active_bg           | @pwlite_color_primary | C_WIN_ACTIVE_BG         |
-|  Pane Border            |                                       |                       |                         |
-|                          | @pwlite_color_pane_border_fg          | @pwlite_color_darker  | C_PANE_BORDER_FG        |
-|                          | @pwlite_color_pane_border_fg_active   | @pwlite_color_primary | C_PANE_BORDER_ACTIVE_FG |
-|  Display Panes          |                                       |                       |                         |
-|                          | @pwlite_color_display_panes_fg        | @pwlite_color_fg      | C_DISP_PANES_FG         |
-|                          | @pwlite_color_display_panes_active_fg | @pwlite_color_primary | C_DISP_PANES_ACTIVE_FG  |
-| 󰍪 Message                |                                       |                       |                         |
-|                          | @pwlite_color_message_fg              | @pwlite_color_lighter | C_MSG_FG                |
-|                          | @pwlite_color_message_bg              | @pwlite_color_darker  | C_MSG_BG                |
-| 󰍪 Message (Command)      |                                       |                       |                         |
-|                          | @pwlite_color_message_command_fg      | @pwlite_color_primary | C_MSG_COM_FG            |
-|                          | @pwlite_color_message_command_bg      | @pwlite_color_darker  | C_MSG_COM_FG            |
-|  Widget                 |                                       |                       |                         |
-|                          | @pwlite_color_widget_bg               |                       | C_DTM_BG                |
-|                          | @pwlite_color_widget_fg               |                       | C_DTM_FG                |
-|                          | @pwlite_color_widget_separator        |                       | C_DTM_SEP_FG            |
-|  Clock Mode             |                                       |                       |                         |
-|                          | @pwlite_color_clock_mode              | @pwlite_color_primary | C_CLOCK_MODE            |
-|  Time                   |                                       |                       |                         |
-|                          | @pwlite_color_time_fg                 |                       | C_TM_FG                 |
-|  Date                   |                                       |                       |                         |
-|                          | @pwlite_color_date_fg                 |                       | C_DT_FG                 |
+### Theme Variables
+| Category                 | Variable                | Description                           |
+| ------------------------ | ----------------------- | ------------------------------------- |
+| ● Base                   |                         |                                       |
+|                          | C_FG                    | Forground                             |
+|                          | C_BG                    | Background                            |
+|                          | C_PRIMARY               | Primary                               |
+|                          | C_SECONDARY             | Secondary                             |
+|                          | C_LIGHTER               | Lighter                               |
+|                          | C_LIGHT                 | Light                                 |
+|                          | C_DARK                  | Dark                                  |
+|                          | C_DARKER                | Darker                                |
+|                          | C_ACCENT                | Accent                                |
+|                          | C_ACCENT2               | Accent2 (pane_in_mode)                |
+| 󱂩 Status                 |                         |                                       |
+|                          | C_STATUS_FG             | Status Foreground (?)                 |
+|                          | C_STATUS_BG             | Status Background (?)                 |
+|  Session                |                         |                                       |
+|                          | C_SES_ICON              | Session Icon                          |
+|                          | C_SES_ID                | Session Index                         |
+|                          | C_SES_NAME              | Session Name                          |
+|                          | C_SES_BG                | Session Background                    |
+|  Session (pane_in_mode) |                         |                                       |
+|                          | C_SES_MODE_ICON         | pane_in_mode Session Icon             |
+|                          | C_SES_MODE_ID           | pane_in_mode Session Index            |
+|                          | C_SES_MODE_NAME         | pane_in_mode Session Name             |
+|                          | C_SES_MODE_BG           | pane_in_mode Session Background       |
+|  Window                 |                         |                                       |
+|                          | C_WIN_ID                | Window Index                          |
+|                          | C_WIN_SEP               | Window Separator (FIX: Unused)        |
+|                          | C_WIN_NAME              | Window Name                           |
+|                          | C_WIN_BG                | Window Background                     |
+|  Window (Active)        |                         |                                       |
+|                          | C_WIN_ACTIVE_ID         | Active Window Index                   |
+|                          | C_WIN_ACTIVE_SEP        | Active Window Separator (FIX: Unused) |
+|                          | C_WIN_ACTIVE_NAME       | Active Window Name                    |
+|                          | C_WIN_ACTIVE_BG         | Active  Window Background             |
+|  Pane Border            |                         |                                       |
+|                          | C_PANE_BORDER_FG        | Pane Border Foreground                |
+|                          | C_PANE_BORDER_ACTIVE_FG | Active Pane Border Foreground         |
+|  Display Panes          |                         |                                       |
+|                          | C_DISP_PANES_FG         | Display Panes Foreground (?)          |
+|                          | C_DISP_PANES_ACTIVE_FG  | Active Display Panes Foreground (?)   |
+| 󰍪 Message                |                         |                                       |
+|                          | C_MSG_FG                | Message Foreground                    |
+|                          | C_MSG_BG                | Message Background                    |
+| 󰍪 Message (Command)      |                         |                                       |
+|                          | C_MSG_COM_FG            | Command Message Foreground            |
+|                          | C_MSG_COM_FG            | Command Message Background            |
+|  Widget                 |                         |                                       |
+|                          | C_DTM_FG                | Datetime Foreground                   |
+|                          | C_DTM_BG                | Datetime Background                   |
+|                          | C_DTM_SEP_FG            | Datetime Separator Foreground         |
+|  Clock Mode             |                         |                                       |
+|                          | C_CLOCK_MODE            | Clock Mode                            |
+|  Time                   |                         |                                       |
+|                          | C_TM_FG                 | Time Foreground                       |
+|  Date                   |                         |                                       |
+|                          | C_DT_FG                 | Date Foreground                       |
 
 ### Plugins Support
+
+> [!warning]
+> NOT IMPLEMENTED
 
 | Plugin Name           | Option Name                       | Default               | Internal Variable     |
 | --------------------- | --------------------------------- | --------------------- | --------------------- |

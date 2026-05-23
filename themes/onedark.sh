@@ -1,0 +1,81 @@
+# theme_name: onedark
+# Still need improvement
+
+# --- Icons ---
+ICO_SES=""
+
+# --- Separator ---
+SEP_SOLID_L=""
+SEP_SOLID_R=""
+SEP_THIN_L=""
+SEP_THIN_R=""
+
+# --- Format ---
+FMT_TIME="%H:%M"
+FMT_DATE="%Y-%m-%d"
+
+# --- Colors ---
+# Presets
+C_FG="colour188"
+C_BG="colour235"
+C_PRIMARY="#579CD6"
+C_SECONDARY="#C586C0"
+C_LIGHTER="colour145"
+C_LIGHT="colour145"
+C_DARK="colour236"
+C_DARKER="colour234"
+C_ACCENT="colour75"
+C_ACCENT2="#C586C0"
+
+# Window
+C_WIN_ID="$C_LIGHT"
+C_WIN_SEP="$C_LIGHTER"
+C_WIN_NAME="$C_LIGHTER"
+C_WIN_BG="$C_DARK"
+
+# Window (Current)
+C_WIN_CUR_ID="$C_DARK"
+C_WIN_CUR_SEP="$C_DARKER"
+C_WIN_CUR_NAME="$C_DARKER"
+C_WIN_CUR_BG="$C_PRIMARY"
+
+# Session
+C_SES_BG="$C_DARK"
+C_SES_ICON="$C_ACCENT"
+C_SES_ID="$C_ACCENT"
+C_SES_NAME="$C_ACCENT"
+
+# Session (pane_in_mode)
+C_SES_MODE_BG="$C_ACCENT2"
+C_SES_MODE_ICON="$C_DARKER"
+C_SES_MODE_ID="$C_DARKER"
+C_SES_MODE_NAME="$C_DARKER"
+
+# Status
+C_STATUS_FG="$C_LIGHTER"
+C_STATUS_BG="$C_DARKER"
+
+# Pane Border
+C_PANE_BORDER_FG="$C_DARKER"
+C_PANE_BORDER_ACTIVE_FG="$C_PRIMARY"
+
+# Display Pane
+C_DISPLAY_PANES_FG="$C_FG"
+C_DISPLAY_PANES_ACTIVE_FG="$C_PRIMARY"
+
+# Prefix Highlight
+C_PREFIX_HIGHLIGHT_FG="$C_LIGHTER"
+C_PREFIX_HIGHLIGHT_BG="$C_PRIMARY"
+
+# Message
+C_MSG_FG="$C_LIGHTER"
+C_MSG_BG="$C_DARKER"
+C_MSG_COM_FG="$C_PRIMARY"
+C_MSG_COM_BG="$C_DARKER"
+
+# Clock Mode
+C_CLOCK_MODE="$C_PRIMARY"
+
+# Date & Time
+C_DATE_FG="$C_LIGHTER"
+C_TIME_FG="$C_LIGHTER"

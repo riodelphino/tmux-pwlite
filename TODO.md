@@ -1,7 +1,10 @@
 # TODO
 
+- [ ] **feat:** Support separator style (split it from themes)
+- [ ] **feat:** Add `solid/thin` switching option to separator
+- [ ] **feat:** Add `window-status-separator` into theme file
 - [ ] **feat:** Add mode-style color via `set_opt "mode-style" "bg=$C_SES_COPY_BG,fg=$C_SES_COPY_FG"`
-- [ ] Add divider between window id and name
+- [ ] **feat:** Add divider between window id and name
 - [ ] Is `@pwlite_color_win_current_sep` unused ? separator not drawn ?
 - [ ] **fix:** Remove dedundant window name padding when `@...separator` is ``
 - [ ] **fix:** Check if `tmux-battery` is installed
@@ -12,3 +15,19 @@
 - [ ] Displaying `battery` or not depends on user (Should be modifiable)
 - [ ] Make status modifiable? (e.g. Swap date & time position, Add some plugin, Remove tmux-battery)
 - [ ] Check `tmux-battery` background working?
+
+## Note
+
+```sh
+SEP_SOLID_L=""
+SEP_SOLID_R=""
+SEP_THIN_L=""
+SEP_THIN_R=""
+```
+
+### Formats
+
+| Option Name         | Default  |
+| ------------------- | -------- |
+| @pwlite_time_format | %H:%M    |
+| @pwlite_date_format | %Y-%m-%d |
