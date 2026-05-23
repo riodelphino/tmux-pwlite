@@ -137,16 +137,24 @@ Color options
 | 󰍪 Message (Command)      |                                       |                       |                         |
 |                          | @pwlite_color_message_command_fg      | @pwlite_color_primary | C_MSG_COM_FG            |
 |                          | @pwlite_color_message_command_bg      | @pwlite_color_darker  | C_MSG_COM_FG            |
+|  Widget                 |                                       |                       |                         |
+|                          | @pwlite_color_widget_bg               |                       | C_DTM_BG                |
+|                          | @pwlite_color_widget_fg               |                       | C_DTM_FG                |
+|                          | @pwlite_color_widget_separator        |                       | C_DTM_SEP_FG            |
 |  Clock Mode             |                                       |                       |                         |
 |                          | @pwlite_color_clock_mode              | @pwlite_color_primary | C_CLOCK_MODE            |
+|  Time                   |                                       |                       |                         |
+|                          | @pwlite_color_time_fg                 |                       | C_TM_FG                 |
+|  Date                   |                                       |                       |                         |
+|                          | @pwlite_color_date_fg                 |                       | C_DT_FG                 |
 
 ### Plugins Support
 
-| Plugin Name           | Option Name                       | Default               |
-| --------------------- | --------------------------------- | --------------------- |
-| tmux-prefix-highlight |                                   |                       |
-|                       | @pwlite_color_prefix_highlight_fg | @pwlite_color_lighter |
-|                       | @pwlite_color_prefix_highlight_bg | @pwlite_color_primary |
+| Plugin Name           | Option Name                       | Default               | Internal Variable     |
+| --------------------- | --------------------------------- | --------------------- | --------------------- |
+| tmux-prefix-highlight |                                   |                       |                       |
+|                       | @pwlite_color_prefix_highlight_fg | @pwlite_color_lighter | C_PREFIX_HIGHLIGHT_FG |
+|                       | @pwlite_color_prefix_highlight_bg | @pwlite_color_primary | C_PREFIX_HIGHLIGHT_BG |
 
 
 ## 🪪 License
