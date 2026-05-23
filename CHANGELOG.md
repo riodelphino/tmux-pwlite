@@ -2,6 +2,7 @@
 
 ## [1.2.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.2.0) (2026-05-23)
 
+* **docs:** Add breaking change msg
 * **docs:** Refine variables table & Enable `@pwlite_color_(date|time)_fg`
 * **chore:** Change the separator style on the leftmost from thin to solid
 * **chore!:** Rename tmux/bash variables

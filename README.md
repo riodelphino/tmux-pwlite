@@ -20,6 +20,8 @@ Includes:
 
 ## ⚠️ Breaking Changes
 
+- v1.2.0
+    - Restructure tmux variable names
 - v1.1.1
     - Restructure color variables
 
