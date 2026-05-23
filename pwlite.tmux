@@ -50,13 +50,13 @@ set_vars() {
     C_ACCENT2=$(get_opt "@pwlite_color_accent2" "colour3")
 
     # Window
-    C_WIN_NUM=$(get_opt "@pwlite_color_win_normal_num" "$C_LIGHT")
+    C_WIN_ID=$(get_opt "@pwlite_color_win_normal_id" "$C_LIGHT")
     C_WIN_SEP=$(get_opt "@pwlite_color_win_normal_sep" "$C_LIGHTER")
     C_WIN_NAME=$(get_opt "@pwlite_color_win_normal_name" "$C_LIGHTER")
     C_WIN_BG=$(get_opt "@pwlite_color_win_normal_bg" "$C_DARK")
 
     # Window (Active)
-    C_WIN_ACTIVE_NUM=$(get_opt "@pwlite_color_win_active_num" "$C_SECONDARY")
+    C_WIN_ACTIVE_ID=$(get_opt "@pwlite_color_win_active_id" "$C_SECONDARY")
     C_WIN_ACTIVE_SEP=$(get_opt "@pwlite_color_win_active_sep" "$C_SECONDARY")
     C_WIN_ACTIVE_NAME=$(get_opt "@pwlite_color_win_active_name" "$C_LIGHTER")
     C_WIN_ACTIVE_BG=$(get_opt "@pwlite_color_win_active_bg" "$C_PRIMARY")
@@ -64,13 +64,13 @@ set_vars() {
     # Session
     C_SES_BG=$(get_opt "@pwlite_color_session_bg" "$C_DARK")
     C_SES_ICON=$(get_opt "@pwlite_color_session_icon" "$C_ACCENT")
-    C_SES_NUM=$(get_opt "@pwlite_color_session_num" "$C_ACCENT")
+    C_SES_ID=$(get_opt "@pwlite_color_session_id" "$C_ACCENT")
     C_SES_NAME=$(get_opt "@pwlite_color_session_name" "$C_ACCENT")
 
     # Session (pane_in_mode)
     C_SES_COPY_BG=$(get_opt "@pwlite_color_session_copy_bg" "$C_ACCENT2")
     C_SES_COPY_ICON=$(get_opt "@pwlite_color_session_copy_icon" "$C_DARKER")
-    C_SES_COPY_NUM=$(get_opt "@pwlite_color_session_copy_num" "$C_DARKER")
+    C_SES_COPY_ID=$(get_opt "@pwlite_color_session_copy_id" "$C_DARKER")
     C_SES_COPY_NAME=$(get_opt "@pwlite_color_session_copy_name" "$C_DARKER")
 
     # Status
@@ -163,12 +163,12 @@ set_status() {
 
 set_window() {
     # Window
-    win_status_num="$(sep R solid "$C_DARKER" "$C_WIN_BG") #[fg=$C_WIN_NUM,bg=$C_WIN_BG,nobold]#I"
+    win_status_id="$(sep R solid "$C_DARKER" "$C_WIN_BG") #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
     win_status_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid "$C_WIN_BG" "$C_DARKER")"
-    win_status_num_active="$(sep R solid $C_DARKER $C_WIN_ACTIVE_BG) #[fg=$C_WIN_ACTIVE_NUM,bg=$C_WIN_ACTIVE_BG,bold]#I"
+    win_status_id_active="$(sep R solid $C_DARKER $C_WIN_ACTIVE_BG) #[fg=$C_WIN_ACTIVE_ID,bg=$C_WIN_ACTIVE_BG,bold]#I"
     win_status_name_active="#[fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG,bold]#W $(sep R solid "$C_WIN_ACTIVE_BG" "$C_DARKER")"
-    set_opt "window-status-format" "$win_status_num $win_status_name"
-    set_opt "window-status-active-format" "$win_status_num_active $win_status_name_active"
+    set_opt "window-status-format" "$win_status_id $win_status_name"
+    set_opt "window-status-active-format" "$win_status_id_active $win_status_name_active"
     set_opt "window-status-separator" ""
     set_optw "window-status-style" "fg=$C_WIN_NAME,bg=$C_WIN_BG"
     set_optw "window-status-active-style" "fg=$C_WIN_ACTIVE_NAME,bg=$C_WIN_ACTIVE_BG"

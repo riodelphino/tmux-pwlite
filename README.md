@@ -102,23 +102,23 @@ Color options
 |                        | @pwlite_color_darker                  | colour235             |
 |                        | @pwlite_color_accent                  | colour208             |
 | Window                 |                                       |                       |
-|                        | @pwlite_color_win_num                 | @pwlite_color_light   |
+|                        | @pwlite_color_win_id                  | @pwlite_color_light   |
 |                        | @pwlite_color_win_sep                 | @pwlite_color_lighter |
 |                        | @pwlite_color_win_name                | @pwlite_color_lighter |
 |                        | @pwlite_color_win_bg                  | @pwlite_color_dark    |
 | Window (Active)        |                                       |                       |
-|                        | @pwlite_color_win_active_num          | @pwlite_color_primary |
+|                        | @pwlite_color_win_active_id           | @pwlite_color_primary |
 |                        | @pwlite_color_win_active_sep          | @pwlite_color_primary |
 |                        | @pwlite_color_win_active_name         | @pwlite_color_lighter |
 |                        | @pwlite_color_win_active_bg           | @pwlite_color_primary |
 | Session                |                                       |                       |
 |                        | @pwlite_color_session_icon            | @pwlite_color_accent  |
-|                        | @pwlite_color_session_num             | @pwlite_color_accent  |
+|                        | @pwlite_color_session_id              | @pwlite_color_accent  |
 |                        | @pwlite_color_session_name            | @pwlite_color_accent  |
 |                        | @pwlite_color_session_bg              | @pwlite_color_bg      |
 | Session (pane_in_mode) |                                       |                       |
 |                        | @pwlite_color_session_mode_icon       | @pwlite_color_darker  |
-|                        | @pwlite_color_session_mode_num        | @pwlite_color_darker  |
+|                        | @pwlite_color_session_mode_id         | @pwlite_color_darker  |
 |                        | @pwlite_color_session_mode_name       | @pwlite_color_darker  |
 |                        | @pwlite_color_session_mode_bg         | @pwlite_color_accent2 |
 | Status                 |                                       |                       |

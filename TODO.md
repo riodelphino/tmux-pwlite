@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] **refactor:** Replace `*_num` to `*_id`
+- [ ] **refactor:** Switch the `active` position in variable name (e.g. Replace `*_active_id` to `*_id_active`)
 - [ ] Add mode-style color via `set_opt "mode-style" "bg=$C_SES_COPY_BG,fg=$C_SES_COPY_FG"`
 - [ ] Is `@pwlite_color_win_current_sep` unused ? separator not drawn ?
 - [ ] **fix:** Remove dedundant window name padding when `@...separator` is ``
