@@ -1,6 +1,6 @@
 # tmux-pwlite
 
-Light weight & easy config powerline-styled theme plugin for tmux.
+A light weight & easy config powerline-styled theme plugin for tmux.
 
 Originally forked from [cryptomilk/tmux-cryptomilk-theme](https://github.com/cryptomilk/tmux-cryptomilk-theme), but has since been heavily rewritten.
 Colors are inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-theme)
