@@ -154,7 +154,7 @@ Then, edit it.
 |                          | C_MSG_BG                | Message Background                    |
 | 󰍪 Message (Command)      |                         |                                       |
 |                          | C_MSG_COM_FG            | Command Message Foreground            |
-|                          | C_MSG_COM_FG            | Command Message Background            |
+|                          | C_MSG_COM_BG            | Command Message Background            |
 | 󰒉 Mode                   |                         |                                       |
 |                          | C_MODE_FG               | pane_in_mode Foreground               |
 |                          | C_MODE_BG               | pane_in_mode Background               |

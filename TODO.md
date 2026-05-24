@@ -1,6 +1,5 @@
 # TODO
 
-- [ ] **docs:** typo
 - [ ] **feat!:** Split separator options per ses,win,time,date,battery,e.t.c.
 - [ ] **feat:** Add `solid/thin` switching option to separator
 - [ ] **feat:** Add `window-status-separator` into theme file
