@@ -208,8 +208,8 @@ set_pane() {
     # Pane border
     set_opt "pane-border-style" "fg=$C_PANE_BORDER_FG"
     set_opt "pane-active-border-style" "fg=$C_PANE_BORDER_ACTIVE_FG"
-    set_opt "display-panes-colour" "$C_DISPLAY_PANES_FG"               # TODO: Add to table in README.md
-    set_opt "display-panes-active-colour" "$C_DISPLAY_PANES_ACTIVE_FG" # TODO: Add to table in README.md
+    set_opt "display-panes-colour" "$C_DISPLAY_PANES_FG"
+    set_opt "display-panes-active-colour" "$C_DISPLAY_PANES_ACTIVE_FG"
 }
 
 # Plugin supports
