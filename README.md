@@ -31,28 +31,34 @@ Includes:
 
 ## ⚙️ Installation
 
-### Install using [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm)
+### Installation with [TPM](https://github.com/tmux-plugins/tpm)
 
-1. Add plugin to the list of TPM plugins in `.tmux.conf`:
-
-        set -g @plugin 'riodelphino/tmux-pwlite'
+1. Add plugin to the list of TPM plugins in `tmux.conf`:
+```bash
+set -g @plugin 'riodelphino/tmux-pwlite'
+```
 
 2. Hit `prefix + I` to fetch the plugin and source it. The theme should now be working.
 
-### Install manually
+### Manual Installation
 
 1. Clone repo to local machine:
+```bash
+git clone https://github.com/riodelphino/tmux-pwlite ~/.config/tmux/plugins/tmux-pwlite
+```
 
-        git clone https://github.com/riodelphino/tmux-pwlite \
-            ~/.config/tmux/themes/tmux-pwlite
+2. Add this line to the bottom of your `tmux.conf`:
+```bash
+run-shell "~/.config/tmux/plugins/tmux-pwlite/pwlite.tmux"
+```
 
-2. Add this line to the bottom of your `~/.tmux.conf`:
+3. Reload your `tmux.conf`:
+```bash
+tmux source-file ~/.config/tmux/tmux.conf
+```
 
-        run-shell "~/.config/tmux/themes/tmux-pwlite/pwlite.tmux"
+If you use the legacy `~/.tmux` directory, replace `~/.config/tmux` with `~/.tmux`.
 
-3. Reload your `~/.tmux.conf`:
-
-        tmux source-file ~/.tmux.conf
 
 ## 🛠️ Configuration
 

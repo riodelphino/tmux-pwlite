@@ -1,7 +1,8 @@
 # CHANGELOG
 
-## [1.2.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.1.0...v1.2.0) (2026-05-24)
+## [1.2.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.1.0...v1.2.0) (2026-05-25)
 
+* **docs:** Correct the dirs/paths for manual installation
 * **docs:** Add line feed to description
 * **docs:** Add `A` to description
 * **fix:** Correctly load custom theme/style in `$XDG_CONFIG_HOME`
