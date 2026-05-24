@@ -2,6 +2,7 @@
 
 ## [1.2.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.1.0...v1.2.0) (2026-05-24)
 
+* **docs:** Add original author name to LICENSE
 * **chore!** Change repogitory name
 * **feat!** Add builtin/custom `style` support
 * **chore:** Set variables as local

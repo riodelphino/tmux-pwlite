@@ -2,8 +2,8 @@
 
 Light weight & easy config powerline-styled theme plugin for tmux.
 
-Forked from [cryptomilk/tmux-cryptomilk-theme](https://github.com/cryptomilk/tmux-cryptomilk-theme).  
-Inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-theme).
+Originally forked from [cryptomilk/tmux-cryptomilk-theme](https://github.com/cryptomilk/tmux-cryptomilk-theme), but has since been heavily rewritten.
+Colors are inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-theme)
 
 
 ## 🚀 Features
