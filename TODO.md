@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] **feat:** Support separator style (split it from themes)
+- [ ] **feat!:** Split separator options per ses,win,time,date,battery,e.t.c.
 - [ ] **feat:** Add `solid/thin` switching option to separator
 - [ ] **feat:** Add `window-status-separator` into theme file
 - [ ] **feat:** Add mode-style color via `set_opt "mode-style" "bg=$C_SES_COPY_BG,fg=$C_SES_COPY_FG"`

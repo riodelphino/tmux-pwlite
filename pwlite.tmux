@@ -151,7 +151,7 @@ set_status() {
     local session_sep_bg="$(mode_color $C_BG $C_BG)"
     local session_sep="$(sep R solid $session_sep_fg $session_sep_bg)"
     local session="$session_icon $session_name $session_sep"
-    # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite/log # DEBUG:
+    # echo "$session_sep" >>"$HOME/Projects/terminal/tmux/tmux-pwlite/log" # DEBUG:
 
     # Right (time, date, battery, hostname)
     # time="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT" # thin style on the leftmost
