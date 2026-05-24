@@ -1,4 +1,4 @@
-# tmux-pwlite-theme
+# tmux-pwlite
 
 Light weight & easy config powerline-styled theme plugin for tmux.
 
@@ -14,7 +14,7 @@ Inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-the
 
 ## 🖼️ Screenshots
 
-![Screenshot](./screenshots/tmux-pwlite-theme-screenshot-01.png)
+![Screenshot](./screenshots/tmux-pwlite-screenshot-01.png)
 
 Includes:
 - [tmux-battery](https://github.com/tmux-plugins/tmux-battery) on `status_right`
@@ -22,6 +22,7 @@ Includes:
 ## ⚠️ Breaking Changes
 
 - v1.2.0
+    - Change repogitory name
     - Add builtin/custom theme support
     - Add builtin/custom style support
     - Deprecate almost `@pwlite_*` variables
@@ -34,7 +35,7 @@ Includes:
 
 1. Add plugin to the list of TPM plugins in `.tmux.conf`:
 
-        set -g @plugin 'riodelphino/tmux-pwlite-theme'
+        set -g @plugin 'riodelphino/tmux-pwlite'
 
 2. Hit `prefix + I` to fetch the plugin and source it. The theme should now be working.
 
@@ -42,12 +43,12 @@ Includes:
 
 1. Clone repo to local machine:
 
-        git clone https://github.com/riodelphino/tmux-pwlite-theme \
-            ~/.config/tmux/themes/tmux-pwlite-theme
+        git clone https://github.com/riodelphino/tmux-pwlite \
+            ~/.config/tmux/themes/tmux-pwlite
 
 2. Add this line to the bottom of your `~/.tmux.conf`:
 
-        run-shell "~/.config/tmux/themes/tmux-pwlite-theme/pwlite.tmux"
+        run-shell "~/.config/tmux/themes/tmux-pwlite/pwlite.tmux"
 
 3. Reload your `~/.tmux.conf`:
 
@@ -61,14 +62,14 @@ Set following options in `tmux.conf`
 ```tmux
 # Set a builtin theme
 set -g @pwlite_theme "default" # Builtins: default|onedark
-# Set a user-defined theme `$XDG_COFIG_HOME/tmux-pwlite-theme/themes/my-custom-theme.sh`
+# Set a user-defined theme `$XDG_COFIG_HOME/tmux-pwlite/themes/my-custom-theme.sh`
 set -g @pwlite_theme "my-custom-theme"
 ```
 ### Change separator style
 ```tmux
 # Set a biltin style
 set -g @pwlite_style "default" # Buitins: default|arrow|sharp|sharp_rev|slant|slant_rev|rounded|block|block_gap
-# Set a user-defined style `$XDG_COFIG_HOME/tmux-pwlite-theme/styles/my-custom-style.sh`
+# Set a user-defined style `$XDG_COFIG_HOME/tmux-pwlite/styles/my-custom-style.sh`
 set -g @pwlite_style "my-custom-style"
 
 ```
@@ -87,15 +88,15 @@ set -gu @pwlite_style
 - default
 - onedark (Still need improvement)
 
-Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite-theme/themes/*.sh`
+Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite/themes/*.sh`
 
 ### Add Custom Themes
 
 To customize your own theme, copy one of builtin theme into custom theme directory:
 ```bash
-mkdir -r ~/.config/tmux-pwlite-theme/themes
-cd ~/.config/tmux-pwlite-theme/themes
-cp ~/.config/tmux/tpm/plugins/tmux-pwlite-theme/themes/default.sh ./my-custom-theme.sh
+mkdir -r ~/.config/tmux-pwlite/themes
+cd ~/.config/tmux-pwlite/themes
+cp ~/.config/tmux/tpm/plugins/tmux-pwlite/themes/default.sh ./my-custom-theme.sh
 ```
 Then, edit it.
 
@@ -184,15 +185,15 @@ Then, edit it.
 - block_gap
 - flat (Not ready)
 
-Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite-theme/styles/*.sh`
+Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite/styles/*.sh`
 
 ### Add Custom Styles
 
 To customize your own style, copy one of builtin style into custom style directory:
 ```bash
-mkdir -r ~/.config/tmux-pwlite-theme/styles
-cd ~/.config/tmux-pwlite-theme/styles
-cp ~/.config/tmux/tpm/plugins/tmux-pwlite-theme/styles/default.sh ./my-custom-style.sh
+mkdir -r ~/.config/tmux-pwlite/styles
+cd ~/.config/tmux-pwlite/styles
+cp ~/.config/tmux/tpm/plugins/tmux-pwlite/styles/default.sh ./my-custom-style.sh
 ```
 Then, edit it.
 

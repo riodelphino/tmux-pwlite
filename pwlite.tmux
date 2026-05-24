@@ -151,7 +151,7 @@ set_status() {
     local session_sep_bg="$(mode_color $C_BG $C_BG)"
     local session_sep="$(sep R solid $session_sep_fg $session_sep_bg)"
     local session="$session_icon $session_name $session_sep"
-    # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite-theme/log # DEBUG:
+    # echo "$session_sep" >>/Users/rio/Projects/terminal/tmux/tmux-pwlite/log # DEBUG:
 
     # Right (time, date, battery, hostname)
     # time="$(sep L thin $C_LIGHT $C_DARK)#[fg=$C_STATUS_FG,bg=$C_DARK] $TIME_FORMAT" # thin style on the leftmost
@@ -230,8 +230,8 @@ load_theme() {
 
     if [[ -f "$theme" ]]; then
         theme_path="$theme"
-    elif [[ -f "$XDG_CONFIG_HOME/tmux-pwlite-theme/themes/$theme.sh" ]]; then
-        theme_path="$XDG_CONFIG_HOME/tmux-pwlite-theme/themes/$theme.sh"
+    elif [[ -f "$XDG_CONFIG_HOME/tmux-pwlite/themes/$theme.sh" ]]; then
+        theme_path="$XDG_CONFIG_HOME/tmux-pwlite/themes/$theme.sh"
     elif [[ -f "$CURRENT_DIR/themes/$theme.sh" ]]; then
         theme_path="$CURRENT_DIR/themes/$theme.sh"
     else
@@ -247,8 +247,8 @@ load_style() {
 
     if [[ -f "$style" ]]; then
         style_path="$style"
-    elif [[ -f "$XDG_CONFIG_HOME/tmux-pwlite-theme/styles/$style.sh" ]]; then
-        style_path="$XDG_CONFIG_HOME/tmux-pwlite-theme/styles/$style.sh"
+    elif [[ -f "$XDG_CONFIG_HOME/tmux-pwlite/styles/$style.sh" ]]; then
+        style_path="$XDG_CONFIG_HOME/tmux-pwlite/styles/$style.sh"
     elif [[ -f "$CURRENT_DIR/styles/$style.sh" ]]; then
         style_path="$CURRENT_DIR/styles/$style.sh"
     else

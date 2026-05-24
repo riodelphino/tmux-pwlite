@@ -1,7 +1,8 @@
 # CHANGELOG
 
-## [1.2.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.1.0...v1.2.0) (2026-05-24)
+## [1.2.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.1.0...v1.2.0) (2026-05-24)
 
+* **chore!** Change repogitory name
 * **feat!** Add builtin/custom `style` support
 * **chore:** Set variables as local
 * **feat!** Add builtin/custom theme support
@@ -18,7 +19,7 @@
 * **refactor:** Shorten `SEPARATOR` to `SEP`
 * **docs:** Correct the `@pwlite_color_session_bg` default color
 
-## [1.1.0](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.0.1...v1.1.0) (2026-05-01)
+## [1.1.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.0.1...v1.1.0) (2026-05-01)
 
 * **docs:** Add todo in `TODO.md`
 * **docs:** Add color variables in `TODO.md`
@@ -29,7 +30,7 @@
 * **chore:** Change default dark color
 * **chore:** Change default session colors
 
-## [1.0.1](https://github.com/riodelphino/tmux-pwlite-theme/compare/v1.0.0...v1.0.1) (2026-04-30)
+## [1.0.1](https://github.com/riodelphino/tmux-pwlite/compare/v1.0.0...v1.0.1) (2026-04-30)
 
 * **feature:** Add `@pwlite_icon_session`
 
