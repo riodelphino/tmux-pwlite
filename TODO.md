@@ -1,9 +1,9 @@
 # TODO
 
+- [ ] **docs:** typo
 - [ ] **feat!:** Split separator options per ses,win,time,date,battery,e.t.c.
 - [ ] **feat:** Add `solid/thin` switching option to separator
 - [ ] **feat:** Add `window-status-separator` into theme file
-- [ ] **feat:** Add mode-style color via `set_opt "mode-style" "bg=$C_SES_COPY_BG,fg=$C_SES_COPY_FG"`
 - [ ] **feat:** Add divider between window id and name
 - [ ] Is `@pwlite_color_win_current_sep` unused ? separator not drawn ?
 - [ ] **fix:** Remove dedundant window name padding when `@...separator` is ``

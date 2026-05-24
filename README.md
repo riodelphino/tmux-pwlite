@@ -155,6 +155,9 @@ Then, edit it.
 | 󰍪 Message (Command)      |                         |                                       |
 |                          | C_MSG_COM_FG            | Command Message Foreground            |
 |                          | C_MSG_COM_FG            | Command Message Background            |
+| 󰒉 Mode                   |                         |                                       |
+|                          | C_MODE_FG               | pane_in_mode Foreground               |
+|                          | C_MODE_BG               | pane_in_mode Background               |
 |  Widget                 |                         |                                       |
 |                          | C_DTM_FG                | Datetime Foreground                   |
 |                          | C_DTM_BG                | Datetime Background                   |

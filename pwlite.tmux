@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 
-CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# set -x
+# exec >>"/tmp/tmux-pwlite.log" 2>&1
+
+# CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CURRENT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 get_opt() {
     local name="$1"
@@ -93,6 +97,10 @@ unset_vars() {
     unset C_MSG_BG
     unset C_MSG_COM_FG
     unset C_MSG_COM_BG
+
+    # Mode
+    unset C_MODE_FG
+    unset C_MODE_BG
 
     # Clock Mode
     unset C_CLOCK_MODE
@@ -191,6 +199,11 @@ set_message() {
     set_opt "message-command-bg" "$C_MSG_COM_BG"
 }
 
+set_mode() {
+    # Mode
+    set_opt "mode-style" "bg=$C_MODE_BG,fg=$C_MODE_FG"
+}
+
 set_pane() {
     # Pane border
     set_opt "pane-border-style" "fg=$C_PANE_BORDER_FG"
@@ -260,12 +273,14 @@ load_style() {
 
 main() {
     # source "$CURRENT_DIR/themes/default.sh"
+    # display-message "$CURRENT_DIR"
     load_theme
     load_style
     set_status
     set_window
     set_pane
     set_message
+    set_mode
     set_plugin
     set_config
     unset_vars
