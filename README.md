@@ -10,6 +10,7 @@ Inspired by [tmux-dark-plus-theme](https://github.com/khanghh/tmux-dark-plus-the
 
 - Light weight (Low CPU consumption)
 - Support builtin/custom themes
+- Support builtin/custom styles
 
 ## 🖼️ Screenshots
 
@@ -22,6 +23,7 @@ Includes:
 
 - v1.2.0
     - Add builtin/custom theme support
+    - Add builtin/custom style support
     - Deprecate almost `@pwlite_*` variables
 - v1.1.1
     - Restructure color variables
@@ -53,27 +55,34 @@ Includes:
 
 ## 🛠️ Configuration
 
-Set followings in `tmux.conf`
+Set following options in `tmux.conf`
 
-Change color theme:
+### Change color theme
 ```tmux
-# Default
-set -g @pwlite_theme "default"
 # Set a builtin theme
-set -g @pwlite_theme "onedark"
-# Set user-defined theme `$XDG_COFIG_HOME/tmux-pwlite-theme/themes/my-custom-theme.sh`
+set -g @pwlite_theme "default" # Builtins: default|onedark
+# Set a user-defined theme `$XDG_COFIG_HOME/tmux-pwlite-theme/themes/my-custom-theme.sh`
 set -g @pwlite_theme "my-custom-theme"
 ```
-Unset the option:
+### Change separator style
 ```tmux
-# Use default theme
+# Set a biltin style
+set -g @pwlite_style "default" # Buitins: default|arrow|sharp|sharp_rev|slant|slant_rev|rounded|block|block_gap
+# Set a user-defined style `$XDG_COFIG_HOME/tmux-pwlite-theme/styles/my-custom-style.sh`
+set -g @pwlite_style "my-custom-style"
+
+```
+### Unset the options
+```tmux
+# Use default theme & style
 set -gu @pwlite_theme
+set -gu @pwlite_style
 ```
 
 
 ## Themes
 
-### Builtin themes
+### Builtin Themes
 
 - default
 - onedark (Still need improvement)
@@ -161,6 +170,40 @@ Then, edit it.
 |                       | @pwlite_color_prefix_highlight_fg | @pwlite_color_lighter | C_PREFIX_HIGHLIGHT_FG |
 |                       | @pwlite_color_prefix_highlight_bg | @pwlite_color_primary | C_PREFIX_HIGHLIGHT_BG |
 
+## Styles
+
+### Builtin Styles
+
+- default (=arrow)
+- arrow
+- sharp
+- sharp_rev
+- slant
+- slant_rev
+- block
+- block_gap
+- flat (Not ready)
+
+Stored in `$XDG_COFIG_HOME/tmux/tpm/plugins/tmux-pwlite-theme/styles/*.sh`
+
+### Add Custom Styles
+
+To customize your own style, copy one of builtin style into custom style directory:
+```bash
+mkdir -r ~/.config/tmux-pwlite-theme/styles
+cd ~/.config/tmux-pwlite-theme/styles
+cp ~/.config/tmux/tpm/plugins/tmux-pwlite-theme/styles/default.sh ./my-custom-style.sh
+```
+Then, edit it.
+
+### Style Variables
+| Category | Variable    | Description           |
+| -------- | ----------- | --------------------- |
+|          | SEP_SOLID_L | Separator Solid Left  |
+|          | SEP_SOLID_R | Separator Solid Right |
+|          | SEP_THIN_L  | Separator Thin Left   |
+|          | SEP_THIN_R  | Separator Thin Right  |
+* The variable names will be changed in future version.
 
 ## 🪪 License
 

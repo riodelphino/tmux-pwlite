@@ -172,9 +172,9 @@ set_status() {
 
 set_window() {
     # Window
-    local win_id="$(sep R solid $C_DARKER $C_WIN_BG) #[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold]#I"
+    local win_id="$(sep L solid $C_WIN_BG $C_DARKER)#[fg=$C_WIN_ID,bg=$C_WIN_BG,nobold] #I"
     local win_name="#[fg=$C_WIN_NAME,bg=$C_WIN_BG]#W $(sep R solid $C_WIN_BG $C_DARKER)"
-    local win_cur_id="$(sep R solid $C_DARKER $C_WIN_CUR_BG) #[fg=$C_WIN_CUR_ID,bg=$C_WIN_CUR_BG,bold]#I"
+    local win_cur_id="$(sep L solid $C_WIN_CUR_BG $C_DARKER)#[fg=$C_WIN_CUR_ID,bg=$C_WIN_CUR_BG,bold] #I"
     local win_cur_name="#[fg=$C_WIN_CUR_NAME,bg=$C_WIN_CUR_BG,bold]#W $(sep R solid $C_WIN_CUR_BG $C_DARKER)"
     set_opt "window-status-format" "$win_id $win_name"
     set_opt "window-status-current-format" "$win_cur_id $win_cur_name"
@@ -241,9 +241,27 @@ load_theme() {
     source "$theme_path"
 }
 
+load_style() {
+    local style="$(get_opt "@pwlite_style" "default")"
+    local style_path
+
+    if [[ -f "$style" ]]; then
+        style_path="$style"
+    elif [[ -f "$XDG_CONFIG_HOME/tmux-pwlite-theme/styles/$style.sh" ]]; then
+        style_path="$XDG_CONFIG_HOME/tmux-pwlite-theme/styles/$style.sh"
+    elif [[ -f "$CURRENT_DIR/styles/$style.sh" ]]; then
+        style_path="$CURRENT_DIR/styles/$style.sh"
+    else
+        style_path="$CURRENT_DIR/styles/default.sh"
+    fi
+
+    source "$style_path"
+}
+
 main() {
     # source "$CURRENT_DIR/themes/default.sh"
     load_theme
+    load_style
     set_status
     set_window
     set_pane
