@@ -2,6 +2,7 @@
 
 ## [1.2.0](https://github.com/riodelphino/tmux-pwlite/compare/v1.1.0...v1.2.0) (2026-05-24)
 
+* **docs:** Add line feed to description
 * **docs:** Add `A` to description
 * **fix:** Correctly load custom theme/style in `$XDG_CONFIG_HOME`
 * **docs:** Add original author name to LICENSE
